@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="48" fill="#8b2f2f"/>
+  <circle cx="128" cy="110" r="56" fill="#f8e8d9"/>
+  <path d="M76 172c14-10 32-16 52-16s38 6 52 16" fill="none" stroke="#f8e8d9" stroke-width="16" stroke-linecap="round"/>
+  <text x="128" y="118" text-anchor="middle" font-size="36" font-family="Arial, sans-serif" font-weight="700" fill="#8b2f2f">CT</text>
+</svg>
