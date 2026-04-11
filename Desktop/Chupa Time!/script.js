@@ -75,7 +75,6 @@ async function translateText(text, fromLang, toLang) {
   } catch (_) {
     return text;
   }
-
   return text;
 }
 
@@ -89,7 +88,12 @@ function collectOriginalTextNodes() {
       }
       const parent = node.parentElement;
       if (!parent) return NodeFilter.FILTER_REJECT;
-      if (parent.closest(".lang-he")) return NodeFilter.FILTER_REJECT;
+      
+      // Stop machine translator from touching your manually created prayer blocks
+      if (parent.closest(".lang-he") || parent.closest(".prayer-container") || parent.closest(".hebrew-text")) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      
       const tag = parent.tagName;
       if (["SCRIPT", "STYLE", "NOSCRIPT"].includes(tag)) {
         return NodeFilter.FILTER_REJECT;
@@ -121,7 +125,6 @@ async function translatePageContent(toLang) {
   const seen = new Map();
   for (const entry of ORIGINAL_TEXT_NODES) {
     const parent = entry.node.parentElement;
-    /* Pages ship real Hebrew in `.lang-he`; do not machine-translate hidden `.lang-en`. */
     if (parent && parent.closest(".lang-en")) {
       continue;
     }
@@ -166,6 +169,18 @@ async function applyLanguage(lang) {
     }
   });
 
+  // --- START DUAL LANGUAGE TOGGLE ---
+  if (choice === "en") {
+    // English Mode: Show BOTH Hebrew and English
+    document.querySelectorAll('.hebrew-text, .english-text, .lang-en').forEach(el => el.style.display = 'block');
+    document.querySelectorAll('.lang-he').forEach(el => el.style.display = 'none'); 
+  } else {
+    // Hebrew Mode: Show ONLY Hebrew
+    document.querySelectorAll('.hebrew-text, .lang-he').forEach(el => el.style.display = 'block');
+    document.querySelectorAll('.english-text, .lang-en').forEach(el => el.style.display = 'none');
+  }
+  // --- END DUAL LANGUAGE TOGGLE ---
+
   await translatePageContent(choice);
 }
 
@@ -207,3 +222,4 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+

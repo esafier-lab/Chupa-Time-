@@ -13,10 +13,10 @@
     <loc>https://YOUR-DOMAIN/vendors.html</loc>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/gallery.html</loc>
+    <loc>https://YOUR-DOMAIN/.html</loc>
   </url>
   <url>
-    <loc>https://YOUR-DOMAIN/faq.html</loc>
+    <loc>https://YOUR-DOMAIN/.html</loc>
   </url>
   <url>
     <loc>https://YOUR-DOMAIN/contact.html</loc>

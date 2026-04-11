@@ -1,7 +1,7 @@
 # Chuppah Time! Website
 
 This is a static website with:
-- 7 pages (`index`, `about`, `schedule`, `vendors`, `gallery`, `faq`, `contact`)
+- 7 pages (`index`, `about`, `schedule`, `vendors`, ``, ``, `contact`)
 - Left sidebar navigation on every page
 - Logo support (`logo.svg`)
 - Home button on every page
@@ -15,8 +15,8 @@ Open each page file and replace the placeholder text:
 - `about.html`
 - `schedule.html`
 - `vendors.html`
-- `gallery.html`
-- `faq.html`
+- `.html`
+- `.html`
 - `contact.html`
 
 Each page has:
